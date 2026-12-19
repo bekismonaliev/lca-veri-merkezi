@@ -174,10 +174,10 @@ Sorgu başına ortalama ziyaret edilen düğüm sayısı (4096 sunucu, 8191 dü�
 - **Doğruluk:** 18 koşulun hepsinde (3 boyut × 3 topoloji × 2 örüntü) iki yöntem %100 aynı sonucu verdi. BFS ile
   yapılan bağımsız kontroller de tuttu.
 - **Ziyaret sayısı:**
-  - Bir düğümü bulmanın maliyeti, onun preorder sırasındaki konumudur.
+  - Bir düğümü bulmanın maliyeti, onun preorder sırasındaki konumu.
   - **A**, `u` ve `v` için iki ayrı arama yapar. Bu yüzden ortalama ≈ 2n ziyaret eder
     (n = sunucu sayısı; ağaçta 2n − 1 düğüm var).
-  - **B** yalnızca daha geç bulunan düğüme kadar gider. Rastgele sorgularda bu
+  - **B** bir tek daha geç bulunan düğüme kadar gider. Rastgele sorgularda bu
     ≈ 1.33n eder (iki rastgele konumun büyüğünün beklenen değeri ≈ ⅔ · 2n).
   - Aynı raf sorgularında iki sunucu yan yanadır. B ≈ n ziyarete iner, yani A'nın
     yarısı kadar. A bu durumdan kazanç sağlamaz, çünkü iki araması da baştan başlar.
@@ -195,17 +195,17 @@ Sorgu başına ortalama ziyaret edilen düğüm sayısı (4096 sunucu, 8191 dü�
   - A ise yol listelerini (≈ 2h referans) saklar.
   - Asimptotik olarak ikisi de O(h)'dir.
 - **Süre:** Ziyaret sayısını izler. B her koşulda daha hızlıdır. Aynı raf
-  sorgularında fark en büyüktür. Ölçümlerde ortam kaynaklı bir değişkenlik vardır;
-  grafiklerde min–max aralığı olarak gösterilmiştir.
+  sorgularında fark en büyüğüdür. Ölçümlerde ortam kaynaklı bir değişkenlik var;
+  grafiklerde min–max aralığı olarak gösteriliyor.
 
 ### Karşılaşılan zorluklar
 
-1. **Özyineleme limiti:** Dengesiz ağaçta yükseklik 4095'tir. Python'un varsayılan
-   özyineleme limiti 1000 olduğu için `sys.setrecursionlimit` ile artırıldı.
-   Ağaç kurma ve doğrulama işlemleri ise **açık yığın** ile iteratif yazıldı.
-2. **Erken bitiş hatası:** B'nin ilk sürümü yalnızca bir düğümün *kendi* alt
+1. **Özyineleme limiti:** Dengesiz ağaçta yükseklik 4095. Python'un varsayılan
+   özyineleme limiti 1000 olduğu için `sys.setrecursionlimit` ile artırdım.
+   Ağaç kurma ve doğrulama işlemleri ise **açık yığın** ile iteratif yazdım.
+2. **Erken bitiş hatası:** B'nin ilk sürümü tek bir düğümün *kendi* alt
    ağacında iki hedefin de bulunup bulunmadığına bakıyordu. Bu yüzden bazı
-   sorgularda A'dan bile fazla düğüm ziyaret ediyordu. Test T-13 bunu yakaladı.
+   sorgularda A'dan bile fazla düğüm ziyaret ediyordu. Test T-13 da bunu yakaladım.
    Çözüm: "iki hedef de bulundu mu?" bilgisi global tutuldu.
 
 ## Depo yapısı
@@ -223,9 +223,9 @@ tests/test_lca.py    birim testleri
 
 ## Kaynaklar
 
-- BLM203 ders notları: Ağaçlar (ikili ağaç, dolaşma algoritmaları, dengeli ağaç),
+- Ders notları: Ağaçlar (ikili ağaç, dolaşma algoritmaları, dengeli ağaç),
   Ağaç Veri Yapısı Alıştırmaları (ata, derinlik, yükseklik), Ağaç Dolaşma
   Alıştırmaları, Arama Ağaçları, Graph (DFS, BFS), Arama ve Sıralama
   Algoritmaları (Big-O).
 - Python standart kütüphanesi belgeleri (`tracemalloc`, `time.perf_counter`, `unittest`).
-- Veriler sentetiktir; kişisel veri kullanılmamıştır.
+- Veriler sentetiktir; kişisel veri yoktur.
