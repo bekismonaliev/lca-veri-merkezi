@@ -1,8 +1,5 @@
 """Deney: iki yöntemin farklı topoloji, boyut ve sorgu örüntülerinde maliyeti.
-
 Çalıştırma:  python src/experiment.py            (tam deney)
-             python src/experiment.py --hizli    (küçük, hızlı deneme)
-
 Çıktılar: results/sonuclar.csv, results/ozet.md
 Grafikler için ardından:  python src/plots.py
 """
@@ -32,9 +29,6 @@ YONTEMLER = {"A-yol-cikarma": lca_yol, "B-tek-gecis": lca_tek_gecis}
 
 
 def sorgu_uret(agac, oruntu, adet, tohum, raf_boyu=8):
-    """rastgele : tüm sunuculardan rastgele iki farklı sunucu
-    ayni_raf  : rastgele bir raf (ardışık 8 sunucu) seçilir, içinden iki sunucu
-    """
     rnd = random.Random(tohum)
     if oruntu == "rastgele":
         return [tuple(rnd.sample(agac.sunucular, 2)) for _ in range(adet)]
@@ -42,10 +36,12 @@ def sorgu_uret(agac, oruntu, adet, tohum, raf_boyu=8):
         raflar = agac.raflar(raf_boyu)
         return [tuple(rnd.sample(rnd.choice(raflar), 2)) for _ in range(adet)]
     raise ValueError(oruntu)
+   """rastgele : tüm sunuculardan rastgele iki farklı sunucu
+    ayni_raf  : rastgele bir raf (ardışık 8 sunucu) seçilir, içinden iki sunucu
+    """
 
 
 def bfs_mesafe(kok, u, v):
-    """Bağımsız doğruluk kontrolü: yönsüz grafta BFS ile kenar mesafesi."""
     komsu, yigin = {}, [kok]
     while yigin:
         d = yigin.pop()
@@ -66,7 +62,6 @@ def bfs_mesafe(kok, u, v):
 
 
 def olc(agac, sorgular, tekrar):
-    """Her yöntem için ziyaret, yığın derinliği, bellek ve süre ölçer."""
     sonuc = {}
     cevaplar = {}
 
@@ -85,8 +80,6 @@ def olc(agac, sorgular, tekrar):
                      "max_yigin": yigin,
                      "max_yol": yol,
                      "hop_ort": statistics.mean(h for _, h in cev)}
-
-    # 2) Bellek: tracemalloc ile sorgu başına tepe ek bellek (en büyüğü)
     for ad, f in YONTEMLER.items():
         tepe = 0
         tracemalloc.start()
@@ -97,13 +90,11 @@ def olc(agac, sorgular, tekrar):
             tepe = max(tepe, tracemalloc.get_traced_memory()[1] - once)
         tracemalloc.stop()
         sonuc[ad]["bellek_kb"] = tepe / 1024
-
-    # 3) Süre: her tekrarda iki yöntem sırayla, toplam süre / sorgu sayısı
     sureler = {ad: [] for ad in YONTEMLER}
     for r in range(tekrar):
         sira = list(YONTEMLER.items())
         if r % 2:
-            sira.reverse()       # sıralama etkisini azaltmak için
+            sira.reverse()    
         for ad, f in sira:
             gc.collect()
             t0 = time.perf_counter()
@@ -114,8 +105,6 @@ def olc(agac, sorgular, tekrar):
         s = sureler[ad]
         sonuc[ad].update({"sure_us_medyan": statistics.median(s),
                           "sure_us_min": min(s), "sure_us_max": max(s)})
-
-    # 4) Doğruluk: iki yöntem aynı mı + örnek sorgularda BFS ile bağımsız kontrol
     ayni = sum(a == b for a, b in zip(cevaplar["A-yol-cikarma"],
                                        cevaplar["B-tek-gecis"]))
     bfs_ok = sum(bfs_mesafe(agac.kok, u, v) == cevaplar["B-tek-gecis"][i][1]
