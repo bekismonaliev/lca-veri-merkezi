@@ -1,8 +1,6 @@
 """Veri merkezi topolojileri (ikili ağaç) üretimi.
-
 Switch'ler iç düğümdür ve her birinin tam iki çocuğu vardır
 (proper binary tree). Sunucular yapraktır.
-
   dengeli  : full binary tree, kuyruk (BFS / level order) ile kurulur.
   dengesiz : tarak/zincir biçimi; her switch'in solunda bir sunucu,
              sağında bir sonraki switch vardır (yükseklik ~ n).
@@ -11,12 +9,10 @@ Switch'ler iç düğümdür ve her birinin tam iki çocuğu vardır
 
 import random
 from collections import deque
-
 from node import Dugum
 
 
 class Agac:
-    """Kök düğüm ve kurulum sırasında toplanan yardımcı bilgiler."""
 
     def __init__(self, kok, ad):
         self.kok = kok
@@ -26,11 +22,6 @@ class Agac:
         self._dogrula()
 
     def _dogrula(self):
-        """Anahtarların benzersiz olduğunu kontrol eder, yaprakları toplar.
-
-        Özyineleme yerine açık yığın kullanılır (Graph notundaki iteratif DFS),
-        böylece çok derin (dengesiz) ağaçlarda da çalışır.
-        """
         if self.kok is None:
             return
         gorulen = set()
@@ -50,11 +41,6 @@ class Agac:
                 yigin.append(d.sol)
 
     def yukseklik_ve_denge(self):
-        """Ağacın yüksekliğini (kenar sayısı) ve dengeli olup olmadığını döndürür.
-
-        Dengeli tanımı (ders notu): her düğümde |h_sol - h_sag| <= 1.
-        İteratif postorder ile hesaplanır.
-        """
         if self.kok is None:
             return -1, True
         h = {}
@@ -84,11 +70,6 @@ class Agac:
 
 
 def dengeli_agac(sunucu_sayisi):
-    """Full binary tree. sunucu_sayisi 2'nin kuvveti olmalıdır.
-
-    Level order ile kurulur: kuyruktan bir ebeveyn çıkar, sıradaki iki
-    düğüm onun sol ve sağ çocuğu olur.
-    """
     n = sunucu_sayisi
     if n < 1 or n & (n - 1):
         raise ValueError("Dengeli ağaç için sunucu sayısı 2'nin kuvveti olmalı")
@@ -109,7 +90,6 @@ def dengeli_agac(sunucu_sayisi):
 
 
 def dengesiz_agac(sunucu_sayisi):
-    """Tarak (zincir) biçimli ağaç: yükseklik = sunucu_sayisi - 1."""
     n = sunucu_sayisi
     if n < 1:
         raise ValueError("Sunucu sayısı en az 1 olmalı")
@@ -127,7 +107,6 @@ def dengesiz_agac(sunucu_sayisi):
 
 
 def rastgele_agac(sunucu_sayisi, tohum=0):
-    """Her switch'te yaprak kümesi rastgele iki boş olmayan parçaya bölünür."""
     n = sunucu_sayisi
     if n < 1:
         raise ValueError("Sunucu sayısı en az 1 olmalı")
@@ -154,9 +133,6 @@ def rastgele_agac(sunucu_sayisi, tohum=0):
         d.sag = yeni(k - sol_k)
         yigin.append((d.sag, k - sol_k))
         yigin.append((d.sol, sol_k))
-
-    # Okunabilirlik için yeniden adlandır: switch'ler preorder sırasıyla,
-    # sunucular soldan sağa S1, S2, ... olsun.
     sw, s = 0, 0
     yigin = [kok]
     while yigin:
@@ -183,7 +159,6 @@ def agac_uret(topoloji, sunucu_sayisi, tohum=0):
 
 
 def agac_ciz(agac, en_fazla=40):
-    """Küçük ağaçları yan yatmış biçimde metin olarak çizer (sağ üstte)."""
     satirlar = []
 
     def gez(d, girinti):
