@@ -1,9 +1,4 @@
 """Komut satırı aracı: iki sunucu arasındaki ortak switch (LCA) ve hop sayısı.
-
-Örnekler:
-  python src/main.py --topoloji dengeli --sunucu 16 --u S3 --v S12
-  python src/main.py --topoloji dengesiz --sunucu 8 --ciz
-  python src/main.py --topoloji dengeli --sunucu 8        (etkileşimli mod)
 """
 
 import argparse
@@ -12,12 +7,8 @@ import sys
 from lca_path import kokten_yol, lca_yol
 from lca_single import lca_tek_gecis
 from topology import agac_ciz, agac_uret
-
 sys.setrecursionlimit(100_000)
-
-
 def yol_yazi(yol, en_fazla=12):
-    """Uzun yolları kısaltarak yazdırır (dengesiz ağaçta yol binlerce olabilir)."""
     if len(yol) <= en_fazla:
         return " -> ".join(yol)
     return (" -> ".join(yol[:5]) + f" -> ... ({len(yol) - 10} düğüm) ... -> "
