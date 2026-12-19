@@ -2,7 +2,7 @@
 
 1) Kökten u'ya giden yol preorder dolaşma ile bulunur (geri izlemeli DFS).
 2) Aynısı v için yapılır.
-3) İki yol baştan karşılaştırılır; son ortak düğüm LCA'dır.
+3) İki yol baştan karşılaştırılır; son ortak düğüm LCA.
 4) hop = len(yol_u) + len(yol_v) - 2 * ortak_uzunluk
 
 Zaman: O(n) (ağaç en kötü iki kez dolaşılır)
@@ -13,11 +13,6 @@ from node import Sayac
 
 
 def yol_bul(dugum, hedef, yol, sayac):
-    """Preorder: köke uğra, sonra sol, sonra sağ alt ağaç.
-
-    Bulunursa True döner ve `yol` kökten hedefe kadar düğümleri içerir.
-    Bulunamazsa eklenen düğüm geri çıkarılır (backtracking).
-    """
     if dugum is None:
         return False
     sayac.gir()
@@ -36,7 +31,6 @@ def yol_bul(dugum, hedef, yol, sayac):
 
 
 def lca_yol(kok, u, v, sayac=None):
-    """(LCA anahtarı, hop sayısı, sayaç) döndürür."""
     if sayac is None:
         sayac = Sayac()
     if kok is None:
@@ -59,7 +53,6 @@ def lca_yol(kok, u, v, sayac=None):
 
 
 def kokten_yol(kok, hedef):
-    """README/CLI için: kökten hedefe yolu anahtar listesi olarak verir."""
     yol = []
     if not yol_bul(kok, hedef, yol, Sayac()):
         raise KeyError(f"Bulunamadı: {hedef}")
